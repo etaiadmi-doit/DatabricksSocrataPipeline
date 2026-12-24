@@ -14,6 +14,9 @@ variables:
   warehouse_id:
     description: "SQL warehouse ID for queue task"
     default: "a3867ded238b86ae"
+  schedule_pause_status:
+    description: "Pause status for the job schedule (PAUSED or UNPAUSED)"
+    default: PAUSED
     
 targets:
   dev:
@@ -30,7 +33,7 @@ targets:
       catalog_name: open_data_portal_dev
       meta_schema: meta
       warehouse_id: "a3867ded238b86ae"
-
+      schedule_pause_status: PAUSED
   prod:
     mode: production
     workspace:
@@ -44,3 +47,4 @@ targets:
       catalog_name: open_data_portal
       meta_schema: meta
       warehouse_id: "8ff98f058c7e2839"
+      schedule_pause_status: UNPAUSED
